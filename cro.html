@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Success</title>
+
+<style>
+body{
+  background:#05060f;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  color:#fff;
+}
+.card{
+  width:320px;
+  padding:20px;
+  border-radius:20px;
+  background:#1a1440;
+  text-align:center;
+}
+.title{
+  color:gold;
+  font-size:20px;
+}
+.reward img{
+  width:100%;
+  border-radius:10px;
+}
+.uid{
+  margin:10px 0;
+  font-size:18px;
+}
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  background:gray;
+  color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">🎉 CONGRATULATIONS!</div>
+<p>Reward successfully claimed!</p>
+
+<div class="reward">
+  <img id="rewardImg" src="">
+</div>
+
+<div class="uid" id="uidText"></div>
+
+<button onclick="goBack()">Done</button>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const uid = params.get("uid");
+const item = params.get("item");
+
+document.getElementById("uidText").innerText = "UID: " + uid;
+
+// same images as main page
+const images = [
+  "/_20260320081755846.jpg",
+  "/New Project 126 [80996F7].png",
+  "/New Project 126 [585A2FE].png",
+  "/New Project 126 [1E7AD5A].png",
+  "/New Project 126 [1E791BD].png",
+  "/New Project 126 [1C2A0C7].png",
+  "",
+  "",
+  ""
+];
+
+document.getElementById("rewardImg").src = images[item];
+
+function goBack(){
+  window.location.href = "/index.html";
+}
+</script>
+
+</body>
+</html>

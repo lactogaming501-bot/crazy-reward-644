@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fire Rewards</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#0b0d1a;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+}
+
+.container{
+  width:360px;
+  padding:15px;
+}
+
+.header{
+  text-align:center;
+  color:#ff5a1f;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.subtext{
+  text-align:center;
+  font-size:14px;
+  color:#aaa;
+  margin-bottom:15px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.card{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  border:2px solid transparent;
+}
+
+.card img{
+  width:100%;
+  display:block;
+}
+
+.card.active{
+  border:2px solid #ff6a00;
+}
+
+.tick{
+  position:absolute;
+  top:6px;
+  right:6px;
+  background:#ff6a00;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+}
+
+.card.active .tick{
+  display:flex;
+}
+
+.input-box{
+  margin:20px 0;
+}
+
+.input-box input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:2px solid #ff6a00;
+  background:transparent;
+  color:#fff;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(90deg,#ff6a00,#ff8c00);
+  color:#fff;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">FREE FIRE REWARDS</div>
+  <div class="subtext">Ek item choose karo, phir <b>CLAIM NOW</b> press karo</div>
+
+  <div class="grid">
+    <div class="card" onclick="selectCard(this)">
+      <img src="/_20260320081755846.jpg">
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="card" onclick="selectCard(this)">
+      <img src="/New Project 126 [80996F7].png">
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="card" onclick="selectCard(this)">
+      <img src="/New Project 126 [585A2FE].png">
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="card" onclick="selectCard(this)">
+      <img src="/New Project 126 [1E7AD5A].png">
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="card" onclick="selectCard(this)">
+      <img src="/New Project 126 [1E791BD].png">
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="card" onclick="selectCard(this)">
+      <img src="/New Project 126 [1C2A0C7].png">
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="card" onclick="selectCard(this)">
+      <img src="">
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="card" onclick="selectCard(this)">
+      <img src="">
+      <div class="tick">✔</div>
+    </div>
+
+    <div class="card" onclick="selectCard(this)">
+      <img src="">
+      <div class="tick">✔</div>
+    </div>
+  </div>
+
+  <div class="input-box">
+    <input type="text" id="uid" placeholder="UID: 123456789">
+  </div>
+
+  <button onclick="claim()">CLAIM NOW</button>
+
+</div>
+
+<script>
+function selectCard(el){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function claim(){
+  let uid = document.getElementById('uid').value;
+  let selected = document.querySelector('.card.active');
+
+  if(!selected){
+    alert("Please select a reward!");
+    return;
+  }
+
+  if(uid === ""){
+    alert("Enter UID first!");
+    return;
+  }
+
+  // 🔗 Redirect with UID + selected item index
+  let index = [...document.querySelectorAll('.card')].indexOf(selected);
+
+  window.location.href ="/cro.html?uid=" + uid + "&item=" + index;
+}
+</script>
+
+</body>
+</html>
